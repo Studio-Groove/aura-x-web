@@ -6,7 +6,7 @@
     <title>AURA-X // MIDI Idea Engine & Sacred Geometric Groove — Studio Groove</title>
 
     <meta property="og:title" content="AURA-X // MIDI Idea Engine — Studio Groove">
-    <meta property="og:description" content="Gere melodias, hooks, stabs e variações MIDI para Tech House e pista em segundos. Sincronizado com sua DAW e pronto para arrastar.">
+    <meta property="og:description" content="Gere melodias, hooks, stabs e variações MIDI para Tech House e pista em segundos. Teste o mini gerador, ouça e baixe até 3 MIDIs grátis.">
     <meta property="og:type" content="website">
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -19,7 +19,6 @@
             --aura-amber: #F59E0B;
             --aura-bg: #05080F;
             --aura-panel: #0A111D;
-            --aura-panel-2: #080E18;
             --aura-border: rgba(0, 229, 255, 0.22);
         }
 
@@ -65,7 +64,7 @@
             transition: all 0.2s ease;
         }
 
-        .btn-cyan:hover {
+        .btn-cyan:hover:not(:disabled) {
             transform: translateY(-1px) scale(1.01);
             box-shadow: 0 0 38px rgba(0, 229, 255, 0.55);
         }
@@ -78,16 +77,22 @@
             transition: all 0.2s ease;
         }
 
-        .btn-amber:hover {
+        .btn-amber:hover:not(:disabled) {
             transform: translateY(-1px) scale(1.01);
             box-shadow: 0 0 38px rgba(245, 158, 11, 0.48);
+        }
+
+        button:disabled, a.disabled-link {
+            opacity: 0.45;
+            cursor: not-allowed;
+            pointer-events: none;
         }
 
         .piano-grid {
             background-image:
                 linear-gradient(to right, rgba(0, 229, 255, 0.09) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-            background-size: 36px 14px;
+            background-size: 32px 14px;
         }
     </style>
 </head>
@@ -114,9 +119,9 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-6 text-xs font-mono text-slate-300">
+                <a href="#mini-plugin" class="hover:text-[#00E5FF] transition-colors">Mini Teste</a>
                 <a href="#como-funciona" class="hover:text-[#00E5FF] transition-colors">Como Funciona</a>
-                <a href="#controles" class="hover:text-[#00E5FF] transition-colors">Controles & Modos</a>
-                <a href="#workflow" class="hover:text-[#00E5FF] transition-colors">Workflow</a>
+                <a href="#controles" class="hover:text-[#00E5FF] transition-colors">Controles</a>
                 <a href="#faq" class="hover:text-[#00E5FF] transition-colors">Dúvidas</a>
             </nav>
 
@@ -143,7 +148,7 @@
                     </h1>
 
                     <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                        O <strong class="text-white">AURA-X</strong> gera ideias MIDI com lógica harmônica, escalas prontas e adaptação de referências para o groove da pista[cite: 23, 24]. Gere, evolua, trave notas e arraste o clipe MIDI direto para o seu sintetizador na DAW[cite: 24].
+                        O <strong class="text-white">AURA-X</strong> gera padrões MIDI focados em melodias, ganchos e stabs com lógica harmônica e adaptação para o groove da pista. Gere, evolua, trave notas e arraste o MIDI direto para o seu sintetizador na DAW.
                     </p>
 
                     <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono text-slate-200">
@@ -153,7 +158,7 @@
                         </li>
                         <li class="flex items-center gap-2.5 bg-[#070D18] p-3 rounded-xl border border-slate-800">
                             <i class="fa-solid fa-check text-[#00E5FF]"></i>
-                            <span>Trava de notas (Stabilize) + 12 slots no Log</span>
+                            <span>Trava de notas (Stabilize) + Specimen Log</span>
                         </li>
                         <li class="flex items-center gap-2.5 bg-[#070D18] p-3 rounded-xl border border-slate-800">
                             <i class="fa-solid fa-check text-[#00E5FF]"></i>
@@ -161,7 +166,7 @@
                         </li>
                         <li class="flex items-center gap-2.5 bg-[#070D18] p-3 rounded-xl border border-slate-800">
                             <i class="fa-solid fa-check text-[#00E5FF]"></i>
-                            <span>Camadas harmônicas fáceis com Octave</span>
+                            <span>Camadas harmônicas rápidas por oitava</span>
                         </li>
                     </ul>
 
@@ -170,14 +175,14 @@
                             <i class="fa-solid fa-sliders"></i>
                             <span>QUERO O AURA-X AGORA</span>
                         </a>
-                        <a href="#como-funciona" class="px-6 py-4 rounded-xl border border-slate-700 hover:border-cyan-400/50 text-slate-200 font-mono text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors">
-                            <span>VER COMO FUNCIONA</span>
+                        <a href="#mini-plugin" class="px-6 py-4 rounded-xl border border-slate-700 hover:border-cyan-400/50 text-slate-200 font-mono text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors">
+                            <span>TESTAR MINI GERADOR (ATÉ 3 MIDIs)</span>
                             <i class="fa-solid fa-arrow-down text-xs"></i>
                         </a>
                     </div>
                 </div>
 
-                <!-- MOCKUP INTERATIVO INSPIRADO NO PLUGIN -->
+                <!-- PAINEL DE APRESENTAÇÃO -->
                 <div class="lg:col-span-5">
                     <div class="bg-[#070D18] border border-cyan-500/25 rounded-2xl p-4 space-y-4 shadow-2xl">
                         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -185,63 +190,159 @@
                                 <span class="text-xs font-mono font-extrabold text-[#00E5FF] block">AURA-X // ENGINE</span>
                                 <span class="text-[10px] font-mono text-slate-400">SACRED GEOMETRIC GROOVE</span>
                             </div>
-                            <div class="text-right font-mono">
-                                <span class="text-[10px] text-slate-400 block">HOST BPM</span>
-                                <span class="text-sm font-extrabold text-[#00E5FF]">130.0</span>
-                            </div>
+                            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/10 text-[#00E5FF] border border-cyan-400/30">
+                                MIDI IDEA ENGINE
+                            </span>
                         </div>
 
-                        <div class="grid grid-cols-12 gap-3 items-stretch">
-                            <div class="col-span-4 bg-[#0A111D] border border-slate-800 rounded-xl p-2.5 flex flex-col justify-between space-y-2">
-                                <div class="aspect-square rounded-lg bg-gradient-to-br from-cyan-500/20 via-slate-900 to-amber-500/20 border border-cyan-400/25 flex flex-col items-center justify-center p-2 text-center">
-                                    <i class="fa-solid fa-shapes text-2xl text-amber-400 mb-1"></i>
-                                    <span class="text-[10px] font-mono font-bold text-[#00E5FF]">PYTHAGORAS</span>
-                                    <span class="text-[8px] font-mono text-slate-400">HARMONIC RATIO</span>
+                        <div class="rounded-xl overflow-hidden border border-slate-800 bg-[#0A111D] p-4 space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 text-xl shrink-0">
+                                    <i class="fa-solid fa-shapes"></i>
                                 </div>
-                                <div class="text-center border-t border-slate-800 pt-2">
-                                    <span class="text-[9px] font-mono text-slate-400 block">SPECIMEN</span>
-                                    <span id="demo-specimen" class="text-xs font-mono font-extrabold text-amber-400">No. 2695</span>
+                                <div>
+                                    <p class="text-xs font-mono font-bold text-white">MELODIAS, HOOKS & STABS</p>
+                                    <p class="text-xs text-slate-400">Feito para acelerar ideias melódicas e variações de arranjo sem perder o controle na DAW.</p>
                                 </div>
                             </div>
-
-                            <div class="col-span-8 flex flex-col justify-between space-y-2">
-                                <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 px-1">
-                                    <span id="demo-key-scale">C Minor • 2 Bars</span>
-                                    <span id="demo-style" class="text-cyan-300">Tech House</span>
+                            <div class="grid grid-cols-3 gap-2 pt-1 text-center font-mono">
+                                <div class="bg-[#070D18] border border-slate-800 rounded-lg p-2">
+                                    <span class="text-[10px] text-slate-400 block">ESCALAS</span>
+                                    <span class="text-xs font-bold text-[#00E5FF]">8+ Modos</span>
                                 </div>
-
-                                <div id="demo-piano-grid" class="piano-grid h-36 rounded-xl border border-slate-800 relative overflow-hidden p-2">
-                                    <span class="midi-note absolute left-4 top-5 w-8 h-2.5 rounded-sm bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]"></span>
-                                    <span class="midi-note absolute left-14 top-9 w-6 h-2.5 rounded-sm bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]"></span>
-                                    <span class="midi-note absolute left-24 top-4 w-10 h-2.5 rounded-sm bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]"></span>
-                                    <span class="midi-note absolute left-36 top-12 w-7 h-2.5 rounded-sm bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]"></span>
-                                    <span class="midi-note absolute left-10 top-16 w-9 h-2.5 rounded-sm bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]"></span>
-                                    <span class="midi-note absolute left-28 top-20 w-8 h-2.5 rounded-sm bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]"></span>
-                                    <span class="midi-note absolute left-40 top-7 w-9 h-2.5 rounded-sm bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]"></span>
+                                <div class="bg-[#070D18] border border-slate-800 rounded-lg p-2">
+                                    <span class="text-[10px] text-slate-400 block">MEMÓRIA</span>
+                                    <span class="text-xs font-bold text-amber-400">12 Slots</span>
                                 </div>
-
-                                <div class="w-full py-2 px-3 rounded-lg border border-cyan-400/40 bg-cyan-500/10 text-center font-mono text-[10px] font-bold text-[#00E5FF] tracking-wider">
-                                    <i class="fa-solid fa-download mr-1"></i> DRAG THIS PATTERN INTO YOUR DAW AS A MIDI CLIP
+                                <div class="bg-[#070D18] border border-slate-800 rounded-lg p-2">
+                                    <span class="text-[10px] text-slate-400 block">SAÍDA</span>
+                                    <span class="text-xs font-bold text-[#00E5FF]">Clip .MID</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-3 gap-2 pt-1">
-                            <button type="button" onclick="cycleAuraPreview('RANDOM')" class="py-2 px-2 rounded-lg bg-cyan-500/15 border border-cyan-400/40 font-mono text-[10px] font-bold text-[#00E5FF] hover:bg-cyan-500/25 transition-colors">
-                                RANDOM
-                            </button>
-                            <button type="button" onclick="cycleAuraPreview('EVOLVE')" class="py-2 px-2 rounded-lg bg-slate-900 border border-slate-700 font-mono text-[10px] font-bold text-slate-200 hover:border-cyan-400/40 transition-colors">
-                                EVOLVE
-                            </button>
-                            <button type="button" onclick="cycleAuraPreview('HUMANIZE')" class="py-2 px-2 rounded-lg bg-slate-900 border border-slate-700 font-mono text-[10px] font-bold text-slate-200 hover:border-cyan-400/40 transition-colors">
-                                HUMANIZE
-                            </button>
-                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Quer experimentar na prática antes de decidir? Role até o <strong class="text-slate-200">Mini Plugin de Testes</strong> e gere até 20 melodias com direito a baixar até 3 arquivos MIDI.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                        <button type="button" onclick="cycleAuraPreview('LEVER')" class="btn-amber w-full py-3 rounded-xl font-mono text-xs tracking-wider uppercase flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-shuffle"></i>
-                            <span>Testar Alavanca // Pull Lever</span>
+        <!-- MINI PLUGIN DE TESTES INTERATIVO -->
+        <section id="mini-plugin" class="aura-card rounded-3xl p-6 sm:p-10 space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+                <div class="space-y-1">
+                    <span class="text-xs font-mono text-[#00E5FF] uppercase tracking-widest">Teste Interativo no Navegador</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">Mini Plugin de Testes — AURA-X</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">
+                        Gere até <strong class="text-white">20 melodias</strong> diferentes, ouça o preview e baixe até <strong class="text-white">3 arquivos MIDI (.mid)</strong> para testar na sua DAW.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+                    <div class="bg-[#070D18] border border-cyan-500/25 px-3.5 py-2 rounded-xl">
+                        <span class="text-slate-400">GERAÇÕES: </span>
+                        <span id="gen-counter" class="text-[#00E5FF] font-extrabold">0 / 20</span>
+                    </div>
+                    <div class="bg-[#070D18] border border-amber-500/25 px-3.5 py-2 rounded-xl">
+                        <span class="text-slate-400">DOWNLOADS MIDI: </span>
+                        <span id="dl-counter" class="text-amber-400 font-extrabold">0 / 3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- CONTROLES DO MINI PLUGIN -->
+                <div class="lg:col-span-4 bg-[#070D18] border border-slate-800 rounded-2xl p-4 space-y-4 font-mono text-xs">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="miniKey" class="block text-[10px] text-slate-400 mb-1 uppercase">Tom (Key)</label>
+                            <select id="miniKey" class="w-full bg-[#0A111D] border border-slate-700 rounded-lg px-2.5 py-2 text-white focus:outline-none focus:border-[#00E5FF]">
+                                <option value="C" selected>C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                                <option value="F">F</option>
+                                <option value="G">G</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="miniScale" class="block text-[10px] text-slate-400 mb-1 uppercase">Escala</label>
+                            <select id="miniScale" class="w-full bg-[#0A111D] border border-slate-700 rounded-lg px-2.5 py-2 text-white focus:outline-none focus:border-[#00E5FF]">
+                                <option value="minor" selected>Minor</option>
+                                <option value="dorian">Dorian</option>
+                                <option value="phrygian">Phrygian</option>
+                                <option value="pentMinor">Minor Pent.</option>
+                                <option value="harmMinor">Harmonic Minor</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="miniBars" class="block text-[10px] text-slate-400 mb-1 uppercase">Extensão</label>
+                            <select id="miniBars" class="w-full bg-[#0A111D] border border-slate-700 rounded-lg px-2.5 py-2 text-white focus:outline-none focus:border-[#00E5FF]">
+                                <option value="1">1 Bar (16 steps)</option>
+                                <option value="2" selected>2 Bars (32 steps)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="miniBpm" class="block text-[10px] text-slate-400 mb-1 uppercase">BPM</label>
+                            <input id="miniBpm" type="number" min="115" max="140" value="128" class="w-full bg-[#0A111D] border border-slate-700 rounded-lg px-2.5 py-2 text-white focus:outline-none focus:border-[#00E5FF]">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-[10px] text-slate-400 mb-1 uppercase">
+                            <span>Densidade de Notas</span>
+                            <span id="densityLabel" class="text-[#00E5FF]">60%</span>
+                        </div>
+                        <input id="miniDensity" type="range" min="25" max="90" value="60" oninput="document.getElementById('densityLabel').textContent = this.value + '%'" class="w-full accent-[#00E5FF]">
+                    </div>
+
+                    <div class="space-y-2.5 pt-1">
+                        <button id="btnGenerateMelody" type="button" onclick="generateTestMelody()" class="btn-amber w-full py-3 rounded-xl uppercase tracking-wider flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Gerar Melodia</span>
                         </button>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button id="btnPreviewMelody" type="button" onclick="toggleMelodyPreview()" class="py-2.5 px-3 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-[#00E5FF] font-bold hover:bg-cyan-500/25 transition-colors flex items-center justify-center gap-1.5">
+                                <i id="previewIcon" class="fa-solid fa-play"></i>
+                                <span id="previewText">Ouvir</span>
+                            </button>
+
+                            <button id="btnDownloadMidi" type="button" onclick="downloadCurrentMidi()" class="btn-cyan py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-file-arrow-down"></i>
+                                <span>Baixar .MID</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="miniStatusMessage" class="text-[11px] text-slate-400 leading-relaxed border-t border-slate-800 pt-3">
+                        Pronto para gerar. Clique em <strong class="text-white">Gerar Melodia</strong> para criar um novo padrão.
+                    </p>
+                </div>
+
+                <!-- VISUALIZADOR DO PIANO ROLL DO MINI PLUGIN -->
+                <div class="lg:col-span-8 bg-[#070D18] border border-cyan-500/20 rounded-2xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono border-b border-slate-800 pb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-[#00E5FF] font-bold" id="patternBadge">MELODY #01</span>
+                            <span class="text-slate-400" id="patternMeta">C Minor • 2 Bars • 128 BPM</span>
+                        </div>
+                        <span class="text-[11px] text-slate-400" id="notesCountBadge">0 notas no padrão</span>
+                    </div>
+
+                    <div id="miniPianoRoll" class="piano-grid h-56 rounded-xl border border-slate-800 relative overflow-hidden">
+                        <!-- Notas desenhadas via JS -->
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400 pt-1">
+                        <span><i class="fa-solid fa-circle-info text-[#00E5FF] mr-1"></i> Limite de teste: até 20 gerações e até 3 downloads MIDI.</span>
+                        <a href="#comprar" class="text-amber-400 hover:text-amber-300 underline">Quero gerações e exportações ilimitadas</a>
                     </div>
                 </div>
             </div>
@@ -253,7 +354,7 @@
                 <span class="text-xs font-mono text-[#00E5FF] uppercase tracking-widest">01 // Destravando a Criação Melódica</span>
                 <h2 class="text-2xl sm:text-4xl font-black text-white">Chega de ficar horas olhando para um Piano Roll vazio</h2>
                 <p class="text-slate-400 text-sm sm:text-base">
-                    O <strong class="text-slate-200">AURA-X</strong> foi pensado para produtores que querem ideias rápidas, escalas certas e ganchos com cara de pista — sem perder o controle criativo no arranjo[cite: 23, 24].
+                    O <strong class="text-slate-200">AURA-X</strong> foi pensado para produtores que querem ideias rápidas, escalas certas e ganchos com cara de pista — sem perder o controle criativo no arranjo.
                 </p>
             </div>
 
@@ -264,7 +365,7 @@
                     </div>
                     <h3 class="text-lg font-bold text-white">Escolha Tom, Escala e Estilo</h3>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Defina a tonalidade, a escala (como Minor, Dorian, Phrygian, Pentatônicas, Harmonic Minor e outras) e o estilo alvo para guiar o motor generativo[cite: 24].
+                        Defina a tonalidade, a escala e o estilo alvo para guiar o motor generativo de melodias, hooks e stabs dentro do contexto da sua track.
                     </p>
                 </div>
 
@@ -274,7 +375,7 @@
                     </div>
                     <h3 class="text-lg font-bold text-white">Gere, Evolua e Trave o Que Funciona</h3>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Use a alavanca para gerar ideias novas, criar variações do mesmo riff ou humanizar notas[cite: 24]. Trave as notas-chave e guarde seus favoritos no log[cite: 24].
+                        Use a alavanca para gerar padrões novos, criar variações com Evolve ou humanizar notas. Trave as notas-chave e guarde seus favoritos no log.
                     </p>
                 </div>
 
@@ -284,7 +385,7 @@
                     </div>
                     <h3 class="text-lg font-bold text-white">Arraste o MIDI Direto para a DAW</h3>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Curtiu o pattern? Arraste o clipe MIDI direto para o canal do seu sintetizador na DAW e continue moldando o timbre e o arranjo da sua track[cite: 24].
+                        Gostou da ideia? Arraste o clipe MIDI direto para a pista do seu sintetizador e continue moldando o timbre, a automação e o arranjo.
                     </p>
                 </div>
             </div>
@@ -296,7 +397,7 @@
                 <span class="text-xs font-mono text-amber-400 uppercase tracking-widest">02 // Anatomia do Plugin</span>
                 <h2 class="text-2xl sm:text-4xl font-black text-white">Controles diretos no painel para não quebrar o fluxo</h2>
                 <p class="text-slate-400 text-sm sm:text-base">
-                    Tudo organizado na mesma tela para você testar ideias com rapidez e exportar o MIDI limpo para o seu projeto[cite: 24].
+                    Tudo organizado na mesma tela para você testar ideias com rapidez e exportar o MIDI limpo para o seu projeto.
                 </p>
             </div>
 
@@ -305,7 +406,7 @@
                     <span class="text-[11px] font-mono text-[#00E5FF] uppercase">Modos da Alavanca</span>
                     <h3 class="font-bold text-white text-base">Random, Evolve e Humanize</h3>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Crie padrões do zero, gere variações mantendo a base ou aplique micro-variações de velocity e timing para tirar a rigidez[cite: 24].
+                        Crie padrões do zero, gere variações mantendo a base ou aplique micro-variações de velocity e timing para tirar a rigidez.
                     </p>
                 </div>
 
@@ -313,7 +414,7 @@
                     <span class="text-[11px] font-mono text-amber-400 uppercase">Controle de Notas</span>
                     <h3 class="font-bold text-white text-base">Stabilize & Unlock All</h3>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Prenda as notas que seguram o hook enquanto o restante do padrão muda ao redor delas — e destrave tudo com um clique quando quiser[cite: 24].
+                        Prenda as notas que seguram o hook enquanto o restante do padrão muda ao redor delas — e destrave tudo com um clique quando quiser.
                     </p>
                 </div>
 
@@ -321,7 +422,7 @@
                     <span class="text-[11px] font-mono text-[#00E5FF] uppercase">Histórico & Favoritos</span>
                     <h3 class="font-bold text-white text-base">Specimen Log & Archive</h3>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Navegue pelas ideias geradas, salve seus favoritos no banco e volte facilmente para qualquer padrão que chamou atenção[cite: 24].
+                        Navegue pelas ideias geradas, salve seus favoritos no banco e volte facilmente para qualquer padrão que chamou atenção.
                     </p>
                 </div>
 
@@ -329,7 +430,7 @@
                     <span class="text-[11px] font-mono text-[#00E5FF] uppercase">Groove & Textura</span>
                     <h3 class="font-bold text-white text-base">Density, Swing & Length</h3>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Ajuste a quantidade de notas, o balanço do swing e o tamanho do compasso para encaixar do stab seco ao arpejo contínuo[cite: 24].
+                        Ajuste a quantidade de notas, o balanço do swing e o tamanho do compasso para encaixar do stab seco ao arpejo contínuo.
                     </p>
                 </div>
 
@@ -337,7 +438,7 @@
                     <span class="text-[11px] font-mono text-amber-400 uppercase">Camadas Rápidas</span>
                     <h3 class="font-bold text-white text-base">Octave / Drag Octave</h3>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Desloque o MIDI por oitavas ao arrastar para a DAW e monte camadas de graves, plucks e leads em simetria sem retrabalho[cite: 24].
+                        Desloque o MIDI por oitavas ao arrastar para a DAW e monte camadas de graves, plucks e leads em simetria sem retrabalho.
                     </p>
                 </div>
 
@@ -345,42 +446,8 @@
                     <span class="text-[11px] font-mono text-[#00E5FF] uppercase">Audição no Projeto</span>
                     <h3 class="font-bold text-white text-base">Preview & Sincronia com a DAW</h3>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Ouça o padrão em loop sincronizado com o andamento do projeto antes de arrastar o MIDI para o seu sintetizador[cite: 24].
+                        Ouça o padrão em loop sincronizado com o andamento do projeto antes de arrastar o MIDI para o seu sintetizador.
                     </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- WORKFLOW NA PRÁTICA -->
-        <section id="workflow" class="aura-card rounded-3xl p-6 sm:p-10 space-y-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-6">
-                <div class="space-y-1.5">
-                    <span class="text-xs font-mono text-[#00E5FF] uppercase tracking-widest">03 // Fluxo de Estúdio</span>
-                    <h2 class="text-2xl sm:text-3xl font-black text-white">Como encaixar o AURA-X na sua produção</h2>
-                </div>
-                <span class="text-xs font-mono text-slate-400">Compatível com DAWs que suportam VST3</span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 text-xs sm:text-sm">
-                <div class="bg-[#060B14] border border-slate-800/90 rounded-2xl p-5 space-y-2">
-                    <span class="font-mono font-bold text-[#00E5FF]">PASSO 01</span>
-                    <h3 class="font-bold text-white text-base">Defina o Tom</h3>
-                    <p class="text-slate-400">Escolha a tonalidade, a escala, o estilo alvo e o número de compassos da sua seção[cite: 24].</p>
-                </div>
-                <div class="bg-[#060B14] border border-slate-800/90 rounded-2xl p-5 space-y-2">
-                    <span class="font-mono font-bold text-[#00E5FF]">PASSO 02</span>
-                    <h3 class="font-bold text-white text-base">Puxe a Alavanca</h3>
-                    <p class="text-slate-400">Gere ideias até achar um gancho forte e use Evolve para criar variações da mesma frase[cite: 24].</p>
-                </div>
-                <div class="bg-[#060B14] border border-slate-800/90 rounded-2xl p-5 space-y-2">
-                    <span class="font-mono font-bold text-[#00E5FF]">PASSO 03</span>
-                    <h3 class="font-bold text-white text-base">Refine & Trave</h3>
-                    <p class="text-slate-400">Trave notas essenciais com Stabilize e aplique Humanize para dar naturalidade ao ritmo[cite: 24].</p>
-                </div>
-                <div class="bg-[#060B14] border border-slate-800/90 rounded-2xl p-5 space-y-2">
-                    <span class="font-mono font-bold text-amber-400">PASSO 04</span>
-                    <h3 class="font-bold text-white text-base">Arraste para o Synth</h3>
-                    <p class="text-slate-400">Arraste o MIDI direto para a pista do seu sintetizador e finalize o som no seu estilo[cite: 24].</p>
                 </div>
             </div>
         </section>
@@ -397,14 +464,13 @@
                 </h2>
 
                 <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
-                    Ideal para destravar hooks, stabs e linhas melódicas em menos tempo, mantendo liberdade total para usar seus próprios sintetizadores e efeitos na DAW[cite: 23, 24].
+                    Ideal para destravar hooks, stabs e linhas melódicas em menos tempo, mantendo liberdade total para usar seus próprios sintetizadores e efeitos na DAW.
                 </p>
 
                 <div class="bg-[#070D18] border border-cyan-500/25 rounded-2xl p-6 max-w-xl mx-auto space-y-4">
                     <div class="text-xs font-mono text-slate-400 uppercase">Formato do Produto</div>
                     <div class="text-xl sm:text-2xl font-black text-white">Plugin VST3 • AURA-X</div>
                     <p class="text-xs font-mono text-slate-400">
-                        <!-- Substitua este bloco pelo seu preço final, condições de pagamento e link de checkout -->
                         Configure aqui o valor, parcelamento e seu link de checkout
                     </p>
                     <a id="checkout-cta" href="#" target="_blank" rel="noopener noreferrer" class="btn-cyan w-full py-4 px-6 rounded-xl font-mono text-sm inline-flex items-center justify-center gap-2.5">
@@ -426,28 +492,28 @@
                 <div class="aura-card rounded-2xl p-5 space-y-2">
                     <h3 class="font-bold text-white text-sm sm:text-base">O AURA-X já vem com sintetizador próprio ou eu uso os meus?</h3>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Ele possui preview para você testar e ouvir as ideias enquanto gera, mas o foco é gerar e exportar o <strong class="text-slate-200">MIDI</strong> para você rodar no sintetizador que preferir na sua DAW[cite: 23, 24].
+                        Ele possui preview para você ouvir as ideias enquanto gera, mas o foco é gerar e exportar o <strong class="text-slate-200">MIDI</strong> para você rodar no sintetizador que preferir na sua DAW.
                     </p>
                 </div>
 
                 <div class="aura-card rounded-2xl p-5 space-y-2">
                     <h3 class="font-bold text-white text-sm sm:text-base">Funciona em quais DAWs?</h3>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Em DAWs compatíveis com plugins <strong class="text-slate-200">VST3</strong> (como FL Studio, Ableton Live, Reaper e outras que carreguem instrumentos/geradores VST3)[cite: 7, 24].
+                        Em DAWs compatíveis com plugins <strong class="text-slate-200">VST3</strong> (como FL Studio, Ableton Live, Reaper e outras que carreguem instrumentos/geradores VST3).
                     </p>
                 </div>
 
                 <div class="aura-card rounded-2xl p-5 space-y-2">
                     <h3 class="font-bold text-white text-sm sm:text-base">Posso salvar ou voltar para uma ideia que gostei?</h3>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Sim. O plugin mantém histórico no <strong class="text-slate-200">Specimen Log</strong> e permite favoritar/arquivar ideias para você voltar a elas depois[cite: 24].
+                        Sim. O plugin mantém histórico no <strong class="text-slate-200">Specimen Log</strong> e permite favoritar/arquivar ideias para você voltar a elas depois.
                     </p>
                 </div>
 
                 <div class="aura-card rounded-2xl p-5 space-y-2">
                     <h3 class="font-bold text-white text-sm sm:text-base">Serve só para melodias ou também ajuda em outras camadas?</h3>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        O foco principal do AURA-X é gerar hooks, melodias e stabs com lógica harmônica, mas você também pode explorar o MIDI gerado em diferentes oitavas e camadas conforme a sua música[cite: 23, 24, 25].
+                        O foco principal do AURA-X é gerar hooks, melodias e stabs com lógica harmônica, mas você também pode explorar o MIDI gerado em diferentes oitavas e camadas conforme a sua música.
                     </p>
                 </div>
             </div>
@@ -461,37 +527,305 @@
     </footer>
 
     <script>
-        const specimens = ['No. 2695', 'No. 5753', 'No. 5494', 'No. 1454', 'No. 7861'];
-        const combos = [
-            { label: 'C Minor • 2 Bars', style: 'Tech House' },
-            { label: 'F Dorian • 4 Bars', style: 'Tech House' },
-            { label: 'A Phrygian • 2 Bars', style: 'Techno' },
-            { label: 'G Minor Pent. • 4 Bars', style: 'Indie Dance' }
-        ];
-        let specIndex = 0;
+        const MAX_GENERATIONS = 20;
+        const MAX_DOWNLOADS = 3;
 
-        function cycleAuraPreview(mode) {
-            specIndex = (specIndex + 1) % specimens.length;
-            const combo = combos[specIndex % combos.length];
+        const keyOffsets = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+        const scaleIntervals = {
+            minor: [0, 2, 3, 5, 7, 8, 10],
+            dorian: [0, 2, 3, 5, 7, 9, 10],
+            phrygian: [0, 1, 3, 5, 7, 8, 10],
+            pentMinor: [0, 3, 5, 7, 10],
+            harmMinor: [0, 2, 3, 5, 7, 8, 11]
+        };
 
-            document.getElementById('demo-specimen').textContent = `${specimens[specIndex]}${mode === 'EVOLVE' ? ' +E' : mode === 'HUMANIZE' ? ' +H' : ''}`;
-            document.getElementById('demo-key-scale').textContent = combo.label;
-            document.getElementById('demo-style').textContent = combo.style;
+        let generationsUsed = 0;
+        let downloadsUsed = 0;
+        let currentNotes = [];
+        let previewTimer = null;
+        let audioCtx = null;
 
-            const notes = document.querySelectorAll('#demo-piano-grid .midi-note');
-            notes.forEach((note, idx) => {
-                const randomTop = 10 + ((idx * 19 + specIndex * 11) % 105);
-                const randomLeft = 8 + ((idx * 23 + specIndex * 13) % 155);
-                if (mode === 'RANDOM' || mode === 'LEVER') {
-                    note.style.top = `${randomTop}px`;
-                    note.style.left = `${randomLeft}px`;
-                } else if (mode === 'EVOLVE' && idx % 2 === 0) {
-                    note.style.top = `${Math.max(8, randomTop - 8)}px`;
-                } else if (mode === 'HUMANIZE') {
-                    note.style.left = `${Math.min(165, randomLeft + (idx % 2 === 0 ? 4 : -3))}px`;
+        function getScaleMidiPool(key, scaleName) {
+            const root = 60 + (keyOffsets[key] ?? 0); // C4 base
+            const intervals = scaleIntervals[scaleName] || scaleIntervals.minor;
+            const pool = [];
+            [0, 12].forEach(oct => {
+                intervals.forEach(step => pool.push(root + oct + step));
+            });
+            return pool;
+        }
+
+        function generateTestMelody() {
+            if (generationsUsed >= MAX_GENERATIONS) return;
+
+            stopMelodyPreview();
+            generationsUsed++;
+
+            const key = document.getElementById('miniKey').value;
+            const scale = document.getElementById('miniScale').value;
+            const bars = parseInt(document.getElementById('miniBars').value, 10);
+            const bpm = parseInt(document.getElementById('miniBpm').value, 10) || 128;
+            const density = parseInt(document.getElementById('miniDensity').value, 10) / 100;
+
+            const totalSteps = bars * 16;
+            const pool = getScaleMidiPool(key, scale);
+            const notes = [];
+
+            // Garante uma tônica inicial para ancorar o hook
+            const rootMidi = 60 + (keyOffsets[key] ?? 0);
+            notes.push({
+                step: 0,
+                duration: 2,
+                midi: rootMidi,
+                velocity: 105
+            });
+
+            let step = 2;
+            while (step < totalSteps) {
+                const prob = density * 0.85;
+                if (Math.random() < prob) {
+                    const candidate = pool[Math.floor(Math.random() * pool.length)];
+                    const maxDur = Math.min(4, totalSteps - step);
+                    const dur = Math.random() < 0.65 ? Math.min(2, maxDur) : Math.max(1, Math.floor(Math.random() * maxDur) + 1);
+                    const vel = 78 + Math.floor(Math.random() * 34);
+
+                    notes.push({ step, duration: dur, midi: candidate, velocity: vel });
+                    step += dur;
+                } else {
+                    step += 1;
                 }
+            }
+
+            currentNotes = notes;
+            updateCountersAndUI(key, scale, bars, bpm);
+            renderPianoRoll(totalSteps, pool);
+
+            document.getElementById('miniStatusMessage').textContent =
+                `Padrão #${String(generationsUsed).padStart(2, '0')} gerado com ${notes.length} notas. Ouça em Ouvir ou baixe o .MID.`;
+        }
+
+        function updateCountersAndUI(key, scale, bars, bpm) {
+            document.getElementById('gen-counter').textContent = `${generationsUsed} / ${MAX_GENERATIONS}`;
+            document.getElementById('dl-counter').textContent = `${downloadsUsed} / ${MAX_DOWNLOADS}`;
+            document.getElementById('patternBadge').textContent = `MELODY #${String(generationsUsed).padStart(2, '0')}`;
+            document.getElementById('patternMeta').textContent = `${key} ${scale} • ${bars} Bar${bars > 1 ? 's' : ''} • ${bpm} BPM`;
+            document.getElementById('notesCountBadge').textContent = `${currentNotes.length} notas no padrão`;
+
+            const genBtn = document.getElementById('btnGenerateMelody');
+            if (generationsUsed >= MAX_GENERATIONS) {
+                genBtn.disabled = true;
+                document.getElementById('miniStatusMessage').innerHTML =
+                    `Limite de <strong class="text-amber-400">20 gerações</strong> atingido neste teste. Garanta o AURA-X completo para gerar sem limites.`;
+            }
+
+            const dlBtn = document.getElementById('btnDownloadMidi');
+            if (downloadsUsed >= MAX_DOWNLOADS) {
+                dlBtn.disabled = true;
+            }
+        }
+
+        function renderPianoRoll(totalSteps, pool) {
+            const roll = document.getElementById('miniPianoRoll');
+            roll.innerHTML = '';
+
+            const minMidi = Math.min(...pool);
+            const maxMidi = Math.max(...pool);
+            const span = Math.max(12, maxMidi - minMidi);
+
+            currentNotes.forEach(n => {
+                const leftPct = (n.step / totalSteps) * 100;
+                const widthPct = Math.max(2.5, (n.duration / totalSteps) * 100 - 0.5);
+                const normY = 1 - ((n.midi - minMidi) / span);
+                const topPct = 10 + normY * 76;
+
+                const el = document.createElement('div');
+                el.style.left = `${leftPct}%`;
+                el.style.width = `${widthPct}%`;
+                el.style.top = `${topPct}%`;
+                el.className = 'h-3 rounded-sm bg-[#00E5FF] shadow-[0_0_8px_rgba(0,229,255,0.65)] absolute transition-all';
+                roll.appendChild(el);
             });
         }
+
+        function midiToFreq(midi) {
+            return 440 * Math.pow(2, (midi - 69) / 12);
+        }
+
+        function playTone(midi, durationSec) {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(midiToFreq(midi), now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.05, durationSec));
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + durationSec + 0.02);
+        }
+
+        function stopMelodyPreview() {
+            if (previewTimer) {
+                clearInterval(previewTimer);
+                previewTimer = null;
+            }
+            document.getElementById('previewIcon').className = 'fa-solid fa-play';
+            document.getElementById('previewText').textContent = 'Ouvir';
+        }
+
+        function toggleMelodyPreview() {
+            if (!currentNotes.length) {
+                generateTestMelody();
+            }
+
+            if (previewTimer) {
+                stopMelodyPreview();
+                return;
+            }
+
+            const bars = parseInt(document.getElementById('miniBars').value, 10);
+            const bpm = parseInt(document.getElementById('miniBpm').value, 10) || 128;
+            const totalSteps = bars * 16;
+            const stepMs = (60 / bpm / 4) * 1000;
+
+            let currentStep = 0;
+            document.getElementById('previewIcon').className = 'fa-solid fa-stop';
+            document.getElementById('previewText').textContent = 'Parar';
+
+            const tick = () => {
+                const hits = currentNotes.filter(n => n.step === currentStep);
+                hits.forEach(h => playTone(h.midi, (h.duration * stepMs) / 1000));
+                currentStep = (currentStep + 1) % totalSteps;
+            };
+
+            tick();
+            previewTimer = setInterval(tick, stepMs);
+        }
+
+        // Gerador simples de arquivo MIDI padrão (SMF Type 0, 480 PPQ, 1 step = 120 ticks)
+        function buildMidiBlob(notes, bpm) {
+            const ppq = 480;
+            const stepTicks = 120;
+            const events = [];
+
+            notes.forEach(n => {
+                const startTick = n.step * stepTicks;
+                const endTick = (n.step + Math.max(1, n.duration)) * stepTicks;
+                const vel = Math.min(127, Math.max(1, n.velocity));
+                events.push({ tick: startTick, type: 'on', note: n.midi, vel });
+                events.push({ tick: endTick, type: 'off', note: n.midi, vel: 0 });
+            });
+
+            events.sort((a, b) => a.tick - b.tick);
+
+            const writeVarLen = (val) => {
+                const bytes = [];
+                let buffer = val & 0x7F;
+                while ((val >>= 7) > 0) {
+                    buffer <<= 8;
+                    buffer |= ((val & 0x7F) | 0x80);
+                }
+                while (true) {
+                    bytes.push(buffer & 0xFF);
+                    if (buffer & 0x80) buffer >>= 8;
+                    else break;
+                }
+                return bytes;
+            };
+
+            const microPerBeat = Math.round(60000000 / Math.max(40, bpm));
+            const trackData = [];
+
+            // Meta evento de tempo (Set Tempo)
+            trackData.push(0x00, 0xFF, 0x51, 0x03,
+                (microPerBeat >> 16) & 0xFF,
+                (microPerBeat >> 8) & 0xFF,
+                microPerBeat & 0xFF
+            );
+
+            let lastTick = 0;
+            events.forEach(ev => {
+                const delta = Math.max(0, ev.tick - lastTick);
+                lastTick = ev.tick;
+                trackData.push(...writeVarLen(delta));
+                if (ev.type === 'on') {
+                    trackData.push(0x90, ev.note & 0x7F, ev.vel & 0x7F);
+                } else {
+                    trackData.push(0x80, ev.note & 0x7F, 0x00);
+                }
+            });
+
+            // End of Track
+            trackData.push(0x00, 0xFF, 0x2F, 0x00);
+
+            const headerChunk = [
+                0x4D, 0x54, 0x68, 0x64, // MThd
+                0x00, 0x00, 0x00, 0x06, // Length 6
+                0x00, 0x00,             // Format 0
+                0x00, 0x01,             // 1 track
+                (ppq >> 8) & 0xFF, ppq & 0xFF
+            ];
+
+            const len = trackData.length;
+            const trackChunk = [
+                0x4D, 0x54, 0x72, 0x6B, // MTrk
+                (len >> 24) & 0xFF,
+                (len >> 16) & 0xFF,
+                (len >> 8) & 0xFF,
+                len & 0xFF,
+                ...trackData
+            ];
+
+            return new Blob([new Uint8Array([...headerChunk, ...trackChunk])], { type: 'audio/midi' });
+        }
+
+        function downloadCurrentMidi() {
+            if (!currentNotes.length) {
+                generateTestMelody();
+            }
+            if (downloadsUsed >= MAX_DOWNLOADS) return;
+
+            downloadsUsed++;
+            const bpm = parseInt(document.getElementById('miniBpm').value, 10) || 128;
+            const key = document.getElementById('miniKey').value;
+            const scale = document.getElementById('miniScale').value;
+            const bars = parseInt(document.getElementById('miniBars').value, 10);
+
+            const blob = buildMidiBlob(currentNotes, bpm);
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `AURA-X_Teste_${String(generationsUsed).padStart(2, '0')}_${key}_${scale}.mid`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            updateCountersAndUI(key, scale, bars, bpm);
+
+            const restantes = MAX_DOWNLOADS - downloadsUsed;
+            document.getElementById('miniStatusMessage').innerHTML = restantes > 0
+                ? `MIDI baixado! Você ainda pode baixar <strong class="text-amber-400">${restantes}</strong> arquivo(s) MIDI neste teste.`
+                : `Você atingiu o limite de <strong class="text-amber-400">3 downloads MIDI</strong> do teste. Libere o AURA-X completo para continuar exportando.`;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            generateTestMelody();
+        });
     </script>
 </body>
 </html>
