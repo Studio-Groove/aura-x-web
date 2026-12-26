@@ -3,24 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AURA-X // Especial de Natal (25% OFF) — MIDI Idea Engine | Studio Groove</title>
-    <meta name="description" content="Gere melodias, hooks e stabs no tom em segundos. Teste o Mini Plugin no navegador e garanta 25% OFF de Natal até 25/12 às 23h59.">
+    <title>AURA-X — Gerador de Melodias &amp; Hooks MIDI (VST3) | Studio Groove</title>
+    <meta name="description" content="Pare de travar no Piano Roll vazio. Gere hooks, melodias e stabs 100% no tom em segundos e arraste o MIDI editável direto pro Vital, Serum ou qualquer synth.">
 
     <!-- OPEN GRAPH / WHATSAPP / INSTAGRAM / FACEBOOK -->
     <meta property="og:site_name" content="Studio Groove">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://uxfpwl.s.gy/Aura-x">
-    <meta property="og:title" content="🎄 AURA-X // Especial de Natal 25% OFF — Studio Groove">
-    <meta property="og:description" content="Gere melodias, hooks e stabs no tom em segundos. Teste o Mini Plugin no navegador e garanta por R$ 49,99 até 25/12 às 23h59.">
+    <meta property="og:title" content="AURA-X — Gere Hooks e Melodias MIDI no Tom em Segundos | Studio Groove">
+    <meta property="og:description" content="Teste o Mini Plugin no navegador grátis e destrave suas tracks no FL Studio ou Ableton com o motor Pythagoras. Pagamento único: R$ 67,00.">
     <meta property="og:image" content="https://studio-groove.vercel.app/assets/img/AURA-X_capa.jpg">
     <meta property="og:image:secure_url" content="https://studio-groove.vercel.app/assets/img/AURA-X_capa.jpg">
     <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:alt" content="AURA-X — Plugin Gerador de Melodias e Hooks MIDI (25% OFF de Natal)">
+    <meta property="og:image:alt" content="AURA-X — Plugin VST3 Gerador de Melodias e Hooks MIDI">
 
     <!-- TWITTER / TELEGRAM / PREVIEW GRANDE -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="🎄 AURA-X // Especial de Natal 25% OFF — Studio Groove">
-    <meta name="twitter:description" content="Gere melodias, hooks e stabs no tom em segundos. Teste o Mini Plugin no navegador e garanta por R$ 49,99 até 25/12.">
+    <meta name="twitter:title" content="AURA-X — Gere Hooks e Melodias MIDI no Tom em Segundos">
+    <meta name="twitter:description" content="Destrave o Piano Roll e crie hooks originais de Tech House e E-Music em segundos. Teste grátis no navegador.">
     <meta name="twitter:image" content="https://studio-groove.vercel.app/assets/img/AURA-X_capa.jpg">
     <link rel="image_src" href="https://studio-groove.vercel.app/assets/img/AURA-X_capa.jpg">
 
@@ -32,7 +32,6 @@
         :root {
             --aura-cyan: #00E5FF;
             --aura-amber: #F59E0B;
-            --aura-crimson: #E11D48;
             --aura-bg: #05080F;
             --aura-panel: #0A111D;
         }
@@ -43,126 +42,79 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--aura-bg);
             color: #E2E8F0;
+            -webkit-font-smoothing: antialiased;
             background-image:
-                radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.11), transparent 36%),
-                radial-gradient(circle at 88% 12%, rgba(225, 29, 72, 0.10), transparent 34%),
-                radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.06), transparent 45%),
-                linear-gradient(to right, rgba(0, 229, 255, 0.028) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0, 229, 255, 0.028) 1px, transparent 1px);
-            background-size: auto, auto, auto, 34px 34px, 34px 34px;
+                radial-gradient(circle at 14% 8%, rgba(0, 229, 255, 0.10), transparent 36%),
+                radial-gradient(circle at 86% 14%, rgba(245, 158, 11, 0.07), transparent 34%),
+                linear-gradient(to right, rgba(0, 229, 255, 0.024) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 229, 255, 0.024) 1px, transparent 1px);
+            background-size: auto, auto, 34px 34px, 34px 34px;
         }
 
         .font-mono { font-family: 'JetBrains Mono', monospace; }
         .font-display { font-family: 'Space Grotesk', sans-serif; }
 
         .aura-frame {
-            background: linear-gradient(145deg, rgba(11, 18, 32, 0.96) 0%, rgba(6, 10, 19, 0.99) 55%, rgba(22, 11, 17, 0.96) 100%);
+            background: linear-gradient(145deg, rgba(11, 18, 32, 0.96) 0%, rgba(6, 10, 19, 0.99) 65%, rgba(8, 16, 28, 0.96) 100%);
             border: 1px solid rgba(0, 229, 255, 0.24);
             box-shadow:
-                0 0 70px -18px rgba(0, 229, 255, 0.20),
-                0 0 40px -18px rgba(245, 158, 11, 0.18),
+                0 0 70px -18px rgba(0, 229, 255, 0.22),
                 inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
 
         .aura-card {
             background: linear-gradient(180deg, rgba(10, 17, 29, 0.92) 0%, rgba(6, 11, 20, 0.98) 100%);
-            border: 1px solid rgba(148, 163, 184, 0.15);
+            border: 1px solid rgba(148, 163, 184, 0.14);
             box-shadow: 0 18px 45px -20px rgba(0, 0, 0, 0.85);
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
         }
 
         .aura-card:hover {
-            border-color: rgba(0, 229, 255, 0.45);
+            border-color: rgba(0, 229, 255, 0.42);
             transform: translateY(-3px);
-            box-shadow: 0 20px 50px -18px rgba(0, 229, 255, 0.18);
+            box-shadow: 0 20px 50px -18px rgba(0, 229, 255, 0.16);
         }
 
-        .aura-xmas-offer {
-            background: linear-gradient(145deg, rgba(24, 10, 16, 0.96) 0%, rgba(9, 15, 27, 0.98) 50%, rgba(18, 14, 9, 0.96) 100%);
-            border: 1px solid rgba(245, 158, 11, 0.5);
+        .aura-offer {
+            background: linear-gradient(145deg, rgba(9, 18, 32, 0.98) 0%, rgba(5, 10, 19, 0.99) 55%, rgba(16, 14, 9, 0.95) 100%);
+            border: 1px solid rgba(0, 229, 255, 0.42);
             box-shadow:
-                0 0 75px -15px rgba(225, 29, 72, 0.28),
-                0 0 45px -15px rgba(0, 229, 255, 0.22),
-                inset 0 1px 0 rgba(245, 158, 11, 0.25);
+                0 0 80px -18px rgba(0, 229, 255, 0.26),
+                0 0 40px -20px rgba(245, 158, 11, 0.18),
+                inset 0 1px 0 rgba(0, 229, 255, 0.22);
         }
 
         .btn-cyan {
             background: linear-gradient(135deg, #00E5FF 0%, #00B8D4 100%);
             color: #03111A;
-            font-weight: 800;
-            box-shadow: 0 0 30px rgba(0, 229, 255, 0.35);
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            box-shadow: 0 0 32px rgba(0, 229, 255, 0.38);
             transition: all 0.22s ease;
         }
 
         .btn-cyan:hover:not(:disabled) {
-            transform: translateY(-2px) scale(1.01);
-            box-shadow: 0 0 42px rgba(0, 229, 255, 0.6);
-        }
-
-        .btn-xmas-gold {
-            background: linear-gradient(135deg, #E11D48 0%, #D97706 55%, #F59E0B 100%);
-            color: #FFFFFF;
-            font-weight: 800;
-            border: 1px solid rgba(253, 224, 71, 0.4);
-            box-shadow: 0 0 32px rgba(225, 29, 72, 0.4), 0 0 18px rgba(245, 158, 11, 0.25);
-            transition: all 0.22s ease;
-        }
-
-        .btn-xmas-gold:hover:not(:disabled) {
-            transform: translateY(-2px) scale(1.01);
-            box-shadow: 0 0 44px rgba(245, 158, 11, 0.65);
+            transform: translateY(-2px);
+            box-shadow: 0 0 46px rgba(0, 229, 255, 0.62);
         }
 
         .btn-amber {
             background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%);
             color: #0B0F17;
             font-weight: 800;
-            box-shadow: 0 0 24px rgba(245, 158, 11, 0.32);
+            box-shadow: 0 0 24px rgba(245, 158, 11, 0.30);
             transition: all 0.2s ease;
         }
 
         .btn-amber:hover:not(:disabled) {
             transform: translateY(-1px);
-            box-shadow: 0 0 36px rgba(245, 158, 11, 0.55);
+            box-shadow: 0 0 36px rgba(245, 158, 11, 0.52);
         }
 
         button:disabled {
             opacity: 0.45;
             cursor: not-allowed;
             pointer-events: none;
-        }
-
-        .xmas-lights {
-            background-image:
-                radial-gradient(circle, #00E5FF 2px, transparent 2.5px),
-                radial-gradient(circle, #F59E0B 2px, transparent 2.5px),
-                radial-gradient(circle, #E11D48 2px, transparent 2.5px);
-            background-size: 54px 10px, 54px 10px, 54px 10px;
-            background-position: 0 0, 18px 3px, 36px 0;
-            background-repeat: repeat-x;
-            animation: lightsPulse 2.6s infinite ease-in-out alternate;
-        }
-
-        @keyframes lightsPulse {
-            0% { opacity: 0.45; filter: brightness(0.9); }
-            100% { opacity: 0.95; filter: brightness(1.35); }
-        }
-
-        .snow-dot {
-            position: absolute;
-            top: -12px;
-            color: rgba(224, 242, 254, 0.25);
-            font-size: 10px;
-            user-select: none;
-            pointer-events: none;
-            animation: driftSnow linear infinite;
-        }
-
-        @keyframes driftSnow {
-            0% { transform: translateY(-10px) translateX(0); opacity: 0; }
-            15% { opacity: 0.55; }
-            85% { opacity: 0.3; }
-            100% { transform: translateY(520px) translateX(22px); opacity: 0; }
         }
 
         .piano-grid {
@@ -176,38 +128,25 @@
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
-        .sacred-spin { animation: spinSlow 48s linear infinite; }
+        .sacred-spin { animation: spinSlow 54s linear infinite; }
+
+        details summary::-webkit-details-marker { display: none; }
+        details[open] .faq-arrow { transform: rotate(180deg); }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#00E5FF] selection:text-[#03111A]">
 
-    <!-- FAIXA SUPERIOR DE ESCASSEZ DE NATAL -->
-    <div class="bg-gradient-to-r from-[#1D0A12] via-[#130C1A] to-[#1D1408] border-b border-amber-500/35 px-4 py-2.5 text-center relative overflow-hidden">
-        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] sm:text-xs font-mono">
-            <span class="text-amber-300 font-bold flex items-center gap-1.5">
-                <span>🎄</span>
-                <span>ESPECIAL DE NATAL AURA-X:</span>
-                <span class="bg-[#E11D48] text-white px-2 py-0.5 rounded font-extrabold">25% OFF</span>
-                <span class="text-slate-200">DE R$ 67 POR <strong class="text-[#00E5FF]">R$ 49,99</strong></span>
-            </span>
-            <span class="inline-flex items-center gap-1.5 bg-black/50 border border-amber-500/35 text-white px-2.5 py-0.5 rounded-md">
-                <i class="fa-regular fa-clock text-amber-400 animate-pulse"></i>
-                <span class="xmas-countdown font-bold">Calculando...</span>
-            </span>
-        </div>
-    </div>
-
     <!-- TOP BAR -->
-    <header class="sticky top-0 z-40 bg-[#05080F]/90 backdrop-blur-md border-b border-cyan-500/15 px-4 lg:px-10 py-3.5">
+    <header class="sticky top-0 z-40 bg-[#05080F]/92 backdrop-blur-md border-b border-cyan-500/15 px-4 lg:px-10 py-3.5">
         <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
             <a href="#" class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500/20 to-amber-500/20 border border-cyan-400/45 flex items-center justify-center font-mono font-extrabold text-[#00E5FF] text-sm shadow-[0_0_15px_rgba(0,229,255,0.2)]">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500/20 to-amber-500/15 border border-cyan-400/45 flex items-center justify-center font-mono font-extrabold text-[#00E5FF] text-sm shadow-[0_0_15px_rgba(0,229,255,0.2)]">
                     AX
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="font-display font-bold tracking-wider text-white text-sm">AURA-X</span>
-                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30 uppercase">
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-[#00E5FF] border border-cyan-400/30 uppercase">
                             Studio Groove
                         </span>
                     </div>
@@ -218,15 +157,15 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-6 text-xs font-mono text-slate-300">
-                <a href="#mini-plugin" class="hover:text-[#00E5FF] transition-colors">Testar Agora</a>
-                <a href="#antes-depois" class="hover:text-[#00E5FF] transition-colors">Por Que Usar</a>
+                <a href="#mini-plugin" class="hover:text-[#00E5FF] transition-colors">Testar Grátis</a>
+                <a href="#como-funciona" class="hover:text-[#00E5FF] transition-colors">Como Funciona</a>
                 <a href="#controles" class="hover:text-[#00E5FF] transition-colors">Controles</a>
                 <a href="#faq" class="hover:text-[#00E5FF] transition-colors">Dúvidas</a>
             </nav>
 
-            <a href="#comprar" class="btn-xmas-gold font-mono text-xs px-4 py-2.5 rounded-lg inline-flex items-center gap-2">
-                <i class="fa-solid fa-gift"></i>
-                <span>NATAL • R$ 49,99</span>
+            <a href="#comprar" class="btn-cyan font-mono text-xs px-4 py-2.5 rounded-lg inline-flex items-center gap-2">
+                <i class="fa-solid fa-bolt"></i>
+                <span>GARANTIR • R$ 67</span>
             </a>
         </div>
     </header>
@@ -235,17 +174,6 @@
 
         <!-- HERO SECTION -->
         <section class="aura-frame rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
-            <div class="xmas-lights absolute top-0 left-0 right-0 h-3 pointer-events-none z-20"></div>
-
-            <!-- Neve discreta no Hero -->
-            <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
-                <span class="snow-dot" style="left: 7%; animation-duration: 11s; animation-delay: 0s;">❄</span>
-                <span class="snow-dot" style="left: 22%; animation-duration: 14s; animation-delay: 2s; font-size: 8px;">✦</span>
-                <span class="snow-dot" style="left: 44%; animation-duration: 12s; animation-delay: 1s;">❄</span>
-                <span class="snow-dot" style="left: 68%; animation-duration: 15s; animation-delay: 3s; font-size: 9px;">✦</span>
-                <span class="snow-dot" style="left: 87%; animation-duration: 10s; animation-delay: 0.5s;">❄</span>
-            </div>
-
             <!-- Geometria Sagrada decorativa no fundo -->
             <svg class="sacred-spin absolute -right-24 -bottom-24 w-96 h-96 text-[#00E5FF]/[0.06] pointer-events-none" viewBox="0 0 200 200" fill="none">
                 <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="1"/>
@@ -256,129 +184,98 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
                 <div class="lg:col-span-7 space-y-6">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider px-3 py-1.5 rounded-full bg-cyan-500/10 text-[#00E5FF] border border-cyan-400/35">
-                            <i class="fa-solid fa-wave-square"></i>
-                            <span>VST3 MIDI Idea Engine • Tech House & E-Music</span>
-                        </span>
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase font-bold px-3 py-1.5 rounded-full bg-[#E11D48]/20 text-amber-300 border border-amber-400/40">
-                            <span>🎄 25% OFF ATÉ 25/12</span>
-                        </span>
-                    </div>
+                    <span class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider px-3 py-1.5 rounded-full bg-cyan-500/10 text-[#00E5FF] border border-cyan-400/35">
+                        <i class="fa-solid fa-wave-square"></i>
+                        <span>Plugin VST3 MIDI Engine • Tech House &amp; E-Music</span>
+                    </span>
 
                     <h1 class="font-display text-3xl sm:text-5xl font-bold text-white leading-[1.06] tracking-tight">
-                        Você ainda perde <span class="text-amber-400">1 hora</span> clicando nota no escuro no Piano Roll?
+                        A bateria tá batendo. O grave encaixou. <span class="text-[#00E5FF]">E você trava 2 horas no Piano Roll vazio.</span>
                     </h1>
 
                     <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                        A bateria tá batendo, o grave encaixou… mas o hook não vem. Com o <strong class="text-white">AURA-X</strong>, você escolhe a escala, define o DNA musical, testa variações no histórico de MIDI e arrasta direto pro <strong class="text-[#00E5FF]">Vital, Serum ou qualquer synth da sua DAW</strong> — sempre no tom e com o controle criativo na sua mão.
+                        O <strong class="text-white">AURA-X</strong> elimina a tentativa e erro na hora de criar melodias. Escolha a escala, defina o DNA rítmico e gere <strong class="text-white">hooks, leads e stabs 100% no tom em um clique</strong> — prontos para arrastar direto pro <strong class="text-[#00E5FF]">Vital, Serum ou qualquer synth da sua DAW</strong> e editar cada nota do seu jeito.
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono text-slate-200">
                         <div class="flex items-center gap-2.5 bg-[#070D18]/90 p-3 rounded-xl border border-cyan-500/20">
                             <i class="fa-solid fa-bolt text-[#00E5FF]"></i>
-                            <span>Hooks e stabs no tom em segundos</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 bg-[#070D18]/90 p-3 rounded-xl border border-amber-500/20">
-                            <i class="fa-solid fa-lock text-amber-400"></i>
-                            <span>Stabilize + Specimen Log (12 slots)</span>
+                            <span>Hooks originais no tom em segundos</span>
                         </div>
                         <div class="flex items-center gap-2.5 bg-[#070D18]/90 p-3 rounded-xl border border-cyan-500/20">
-                            <i class="fa-solid fa-sliders text-[#00E5FF]"></i>
-                            <span>Random, Evolve & Humanize reais</span>
+                            <i class="fa-solid fa-lock text-amber-400"></i>
+                            <span>Trave notas boas e evolua o resto</span>
                         </div>
-                        <div class="flex items-center gap-2.5 bg-[#070D18]/90 p-3 rounded-xl border border-amber-500/20">
-                            <i class="fa-solid fa-hand-pointer text-amber-400"></i>
-                            <span>Arraste o MIDI direto pro Piano Roll</span>
+                        <div class="flex items-center gap-2.5 bg-[#070D18]/90 p-3 rounded-xl border border-cyan-500/20">
+                            <i class="fa-solid fa-hand-pointer text-[#00E5FF]"></i>
+                            <span>MIDI 100% editável na sua DAW</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-[#070D18]/90 p-3 rounded-xl border border-cyan-500/20">
+                            <i class="fa-solid fa-infinity text-amber-400"></i>
+                            <span>Pagamento único — sem mensalidade</span>
                         </div>
                     </div>
 
-                    <!-- BLOCO DE CTA DO HERO -->
+                    <!-- CTA DO HERO -->
                     <div class="pt-2 space-y-3">
                         <div class="flex flex-wrap items-baseline gap-3 font-mono">
-                            <span class="text-sm text-slate-500 line-through">De R$ 67,00</span>
-                            <span class="text-3xl sm:text-4xl font-black text-amber-400">R$ 49,99</span>
-                            <span class="text-xs text-slate-300">ou 12x de R$ 5,17</span>
+                            <span class="text-3xl sm:text-4xl font-black text-white">R$ 67,00</span>
+                            <span class="text-xs text-[#00E5FF] bg-cyan-500/10 border border-cyan-400/30 px-2.5 py-1 rounded-md">Pagamento único • Licença vitalícia</span>
                         </div>
 
                         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                            <a href="#comprar" class="btn-xmas-gold font-mono text-sm px-7 py-4 rounded-xl inline-flex items-center justify-center gap-2.5">
-                                <i class="fa-solid fa-gift"></i>
-                                <span>GARANTIR COM 25% OFF DE NATAL</span>
+                            <a href="#comprar" class="btn-cyan font-mono text-sm px-7 py-4 rounded-xl inline-flex items-center justify-center gap-2.5">
+                                <i class="fa-solid fa-bolt"></i>
+                                <span>QUERO DESTRAVAR MINHAS MELODIAS</span>
                             </a>
-                            <a href="#mini-plugin" class="px-6 py-4 rounded-xl bg-cyan-500/10 border border-cyan-400/35 hover:bg-cyan-500/20 text-[#00E5FF] font-mono text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors">
-                                <i class="fa-solid fa-play"></i>
+                            <a href="#mini-plugin" class="px-6 py-4 rounded-xl bg-white/[0.04] border border-slate-700 hover:border-cyan-400/50 hover:text-[#00E5FF] text-slate-200 font-mono text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors">
+                                <i class="fa-solid fa-play text-[#00E5FF]"></i>
                                 <span>TESTAR NO NAVEGADOR GRÁTIS</span>
                             </a>
                         </div>
 
                         <p class="text-[11px] font-mono text-slate-400 flex flex-wrap items-center gap-x-4 gap-y-1">
-                            <span><i class="fa-solid fa-fire text-[#E11D48] mr-1"></i> Condição encerra em 25/12 às 23h59</span>
-                            <span><i class="fa-solid fa-shield-halved text-[#00E5FF] mr-1"></i> Garantia de 7 dias pela Hotmart</span>
+                            <span><i class="fa-solid fa-download text-[#00E5FF] mr-1"></i> Acesso imediato via Hotmart</span>
+                            <span><i class="fa-solid fa-shield-halved text-amber-400 mr-1"></i> 7 dias de garantia incondicional</span>
+                            <span><i class="fa-solid fa-check text-[#00E5FF] mr-1"></i> 100% Royalties Free</span>
                         </p>
                     </div>
                 </div>
 
-                <!-- PAINEL VISUAL DO PLUGIN -->
+                <!-- PAINEL VISUAL DO PRODUTO -->
                 <div class="lg:col-span-5">
-                    <div class="bg-[#070D18]/95 border border-cyan-500/30 rounded-2xl p-5 space-y-4 shadow-2xl relative">
+                    <div class="bg-[#070D18]/95 border border-cyan-500/30 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xl">
                         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                             <div>
                                 <span class="text-xs font-mono font-extrabold text-[#00E5FF] block">AURA-X // PYTHAGORAS ENGINE</span>
-                                <span class="text-[10px] font-mono text-slate-400">SACRED GEOMETRIC GROOVE</span>
+                                <span class="text-[10px] font-mono text-slate-400">FL STUDIO • ABLETON • DAWs VST3</span>
                             </div>
-                            <span class="text-[10px] font-mono font-bold px-2.5 py-1 rounded bg-[#E11D48]/20 text-amber-300 border border-amber-400/40">
-                                🎄 -25% NATAL
+                            <span class="text-[10px] font-mono font-bold px-2.5 py-1 rounded bg-cyan-500/10 text-[#00E5FF] border border-cyan-400/30">
+                                VST3 READY
                             </span>
                         </div>
 
-                        <div class="rounded-xl overflow-hidden border border-slate-800 bg-gradient-to-b from-[#0C1628] to-[#060B15] p-5 space-y-4">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#00E5FF]/20 to-amber-500/20 border border-cyan-400/40 flex items-center justify-center text-[#00E5FF] text-xl shrink-0">
-                                    <i class="fa-solid fa-shapes"></i>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-mono font-bold text-white uppercase">Workflow em 3 Cliques</p>
-                                    <p class="text-xs text-slate-400">Escala → DNA & Groove → Arraste direto pro seu synth favorito.</p>
-                                </div>
-                            </div>
+                        <div class="aspect-square rounded-xl overflow-hidden border border-slate-800 bg-[#040811]">
+                            <img src="https://studio-groove.vercel.app/assets/img/AURA-X_capa.jpg" alt="Interface do Plugin AURA-X" fetchpriority="high" decoding="async" class="w-full h-full object-cover">
+                        </div>
 
-                            <!-- Mini barras simulando atividade MIDI -->
-                            <div class="bg-[#040811] border border-cyan-500/20 rounded-xl p-3 space-y-2">
-                                <div class="flex justify-between text-[10px] font-mono text-slate-400">
-                                    <span>SCALE: F MINOR</span>
-                                    <span class="text-[#00E5FF]">LOCKED IN KEY</span>
-                                </div>
-                                <div class="grid grid-cols-8 gap-1.5 h-10 items-end">
-                                    <div class="bg-[#00E5FF]/80 rounded-sm h-7 shadow-[0_0_8px_rgba(0,229,255,0.5)]"></div>
-                                    <div class="bg-slate-800 rounded-sm h-2"></div>
-                                    <div class="bg-[#00E5FF]/60 rounded-sm h-5"></div>
-                                    <div class="bg-amber-400/90 rounded-sm h-9 shadow-[0_0_8px_rgba(245,158,11,0.5)]"></div>
-                                    <div class="bg-slate-800 rounded-sm h-2"></div>
-                                    <div class="bg-[#00E5FF]/75 rounded-sm h-6"></div>
-                                    <div class="bg-amber-400/80 rounded-sm h-8"></div>
-                                    <div class="bg-[#00E5FF]/90 rounded-sm h-4"></div>
-                                </div>
+                        <div class="grid grid-cols-3 gap-2 text-center font-mono">
+                            <div class="bg-[#0A111D] border border-slate-800 rounded-lg p-2.5">
+                                <span class="text-[10px] text-slate-400 block">ESCALAS</span>
+                                <span class="text-xs font-bold text-[#00E5FF]">8+ Modos</span>
                             </div>
-
-                            <div class="grid grid-cols-3 gap-2 text-center font-mono">
-                                <div class="bg-[#070D18] border border-slate-800 rounded-lg p-2.5">
-                                    <span class="text-[10px] text-slate-400 block">ESCALAS</span>
-                                    <span class="text-xs font-bold text-[#00E5FF]">8+ Modos</span>
-                                </div>
-                                <div class="bg-[#070D18] border border-slate-800 rounded-lg p-2.5">
-                                    <span class="text-[10px] text-slate-400 block">HISTÓRICO</span>
-                                    <span class="text-xs font-bold text-amber-400">12 Slots</span>
-                                </div>
-                                <div class="bg-[#070D18] border border-amber-500/35 rounded-lg p-2.5">
-                                    <span class="text-[10px] text-amber-300 block">NATAL</span>
-                                    <span class="text-xs font-bold text-white">R$ 49,99</span>
-                                </div>
+                            <div class="bg-[#0A111D] border border-slate-800 rounded-lg p-2.5">
+                                <span class="text-[10px] text-slate-400 block">HISTÓRICO</span>
+                                <span class="text-xs font-bold text-amber-400">12 Slots</span>
+                            </div>
+                            <div class="bg-[#0A111D] border border-slate-800 rounded-lg p-2.5">
+                                <span class="text-[10px] text-slate-400 block">EXPORT</span>
+                                <span class="text-xs font-bold text-white">Drag MIDI</span>
                             </div>
                         </div>
 
                         <p class="text-xs text-slate-400 leading-relaxed">
-                            Não precisa acreditar na minha palavra: role abaixo para o <strong class="text-white">Mini Plugin Interativo</strong>, gere até 20 melodias agora mesmo e baixe até 3 MIDIs grátis para jogar no seu Vital ou FL Studio.
+                            Não precisa acreditar no texto: teste agora abaixo no <strong class="text-white">Mini Plugin Interativo</strong>, gere até 20 ideias e baixe até 3 MIDIs grátis para testar no seu projeto.
                         </p>
                     </div>
                 </div>
@@ -390,7 +287,7 @@
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-6">
                 <div class="space-y-1">
                     <span class="text-xs font-mono text-[#00E5FF] uppercase tracking-widest">Prove no Seu Próprio Projeto</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Mini Plugin de Testes — AURA-X</h2>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Teste o AURA-X agora direto no navegador</h2>
                     <p class="text-xs sm:text-sm text-slate-400">
                         Gere até <strong class="text-white">20 melodias</strong> no tom, aperte <strong class="text-[#00E5FF]">Ouvir</strong> e baixe até <strong class="text-amber-400">3 arquivos MIDI (.mid)</strong> grátis para arrastar direto na sua DAW.
                     </p>
@@ -459,18 +356,18 @@
                     </div>
 
                     <div class="space-y-2.5 pt-1">
-                        <button id="btnGenerateMelody" type="button" onclick="generateTestMelody()" class="btn-amber w-full py-3 rounded-xl uppercase tracking-wider flex items-center justify-center gap-2">
+                        <button id="btnGenerateMelody" type="button" onclick="generateTestMelody()" class="btn-amber w-full py-3 rounded-xl uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
                             <span>Gerar Nova Melodia</span>
                         </button>
 
                         <div class="grid grid-cols-2 gap-2.5">
-                            <button id="btnPreviewMelody" type="button" onclick="toggleMelodyPreview()" class="py-2.5 px-3 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-[#00E5FF] font-bold hover:bg-cyan-500/25 transition-colors flex items-center justify-center gap-1.5">
+                            <button id="btnPreviewMelody" type="button" onclick="toggleMelodyPreview()" class="py-2.5 px-3 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-[#00E5FF] font-bold hover:bg-cyan-500/25 transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
                                 <i id="previewIcon" class="fa-solid fa-play"></i>
                                 <span id="previewText">Ouvir</span>
                             </button>
 
-                            <button id="btnDownloadMidi" type="button" onclick="downloadCurrentMidi()" class="btn-cyan py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
+                            <button id="btnDownloadMidi" type="button" onclick="downloadCurrentMidi()" class="btn-cyan py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer">
                                 <i class="fa-solid fa-file-arrow-down"></i>
                                 <span>Baixar .MID</span>
                             </button>
@@ -497,8 +394,8 @@
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400 pt-1">
-                        <span><i class="fa-solid fa-circle-info text-[#00E5FF] mr-1"></i> Teste grátis: 20 gerações + 3 downloads .MID.</span>
-                        <a href="#comprar" class="text-amber-400 hover:text-amber-300 font-bold underline">🎄 Liberar versão completa por R$ 49,99 (25% OFF)</a>
+                        <span><i class="fa-solid fa-circle-info text-[#00E5FF] mr-1"></i> Prévia web simplificada — no VST3 completo você controla DNA, Swing, Stabilize e 12 slots de histórico.</span>
+                        <a href="#comprar" class="text-[#00E5FF] hover:text-white font-bold underline">Liberar VST3 completo (R$ 67) →</a>
                     </div>
                 </div>
             </div>
@@ -507,31 +404,68 @@
         <!-- ANTES VS DEPOIS NO ESTÚDIO -->
         <section id="antes-depois" class="space-y-8">
             <div class="max-w-2xl space-y-2">
-                <span class="text-xs font-mono text-[#00E5FF] uppercase tracking-widest">01 // Fim da Tela em Branco</span>
-                <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">A diferença entre travar no loop de 8 compassos e finalizar tracks toda semana</h2>
+                <span class="text-xs font-mono text-[#00E5FF] uppercase tracking-widest">01 // O Fim do Bloqueio</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">Mais uma faixa não precisa morrer no loop de 8 compassos</h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    O problema raramente é falta de talento — é gastar toda a energia criativa clicando nota por nota antes mesmo de o arranjo nascer.
+                </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="rounded-2xl p-6 bg-[#11090E]/80 border border-red-500/25 space-y-4">
+                <div class="rounded-2xl p-6 bg-[#11090E]/85 border border-red-500/25 space-y-4">
                     <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-red-400 uppercase">
-                        <i class="fa-solid fa-xmark"></i> Sem o AURA-X
+                        <i class="fa-solid fa-xmark"></i> Preso na tentativa e erro
                     </div>
                     <ul class="space-y-3 text-sm text-slate-300">
-                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-minus text-red-500 mt-1"></i><span>Perde 1 hora clicando notas aleatórias no Piano Roll até cansar o ouvido.</span></li>
-                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-minus text-red-500 mt-1"></i><span>Bateria e baixo ficam pesados, mas o hook soa genérico ou fora do groove.</span></li>
-                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-minus text-red-500 mt-1"></i><span>Acaba usando o mesmo MIDI de sample pack que outros 500 produtores já usaram.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-minus text-red-500 mt-1 shrink-0"></i><span>Fica 2 horas clicando notas no escuro, apaga tudo e fecha o projeto sem salvar.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-minus text-red-500 mt-1 shrink-0"></i><span>A bateria e o baixo têm pressão, mas falta o gancho memorável que segura a pista.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-minus text-red-500 mt-1 shrink-0"></i><span>Recorre ao mesmo loop MIDI de sample pack que outros 500 produtores já lançaram.</span></li>
                     </ul>
                 </div>
 
-                <div class="rounded-2xl p-6 bg-[#07151D]/85 border border-cyan-400/35 space-y-4 shadow-[0_0_40px_-15px_rgba(0,229,255,0.2)]">
+                <div class="rounded-2xl p-6 bg-[#07151D]/90 border border-cyan-400/35 space-y-4 shadow-[0_0_40px_-15px_rgba(0,229,255,0.2)]">
                     <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#00E5FF] uppercase">
-                        <i class="fa-solid fa-bolt"></i> Com o AURA-X na sua DAW
+                        <i class="fa-solid fa-bolt"></i> Produzindo com o AURA-X
                     </div>
                     <ul class="space-y-3 text-sm text-slate-200">
-                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-[#00E5FF] mt-1"></i><span>Escolhe a escala, ajusta o DNA e gera dezenas de hooks originais em segundos.</span></li>
-                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-[#00E5FF] mt-1"></i><span>Trava as notas que bateram forte (Stabilize) e evolui só o restante da frase.</span></li>
-                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-[#00E5FF] mt-1"></i><span>Arrasta o MIDI limpo direto pro Vital, Serum ou synth nativo mantendo sua assinatura.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-[#00E5FF] mt-1 shrink-0"></i><span>Gera dezenas de ideias originais no tom e no ritmo certo em segundos, sem travar.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-[#00E5FF] mt-1 shrink-0"></i><span>Trava as notas que deram arrepio (<strong>Stabilize</strong>) e evolui o resto da frase com 1 clique.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-[#00E5FF] mt-1 shrink-0"></i><span>Arrasta o MIDI limpo pro Vital, Serum ou synth favorito e edita cada nota com a sua assinatura.</span></li>
                     </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLUXO EM 3 PASSOS -->
+        <section id="como-funciona" class="space-y-8">
+            <div class="max-w-2xl space-y-2">
+                <span class="text-xs font-mono text-amber-400 uppercase tracking-widest">02 // Workflow Direto</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">Do Piano Roll vazio ao hook tocando em 3 passos</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="aura-card rounded-2xl p-6 space-y-3">
+                    <span class="text-xs font-mono font-extrabold text-[#00E5FF]">PASSO 01</span>
+                    <h3 class="font-bold text-white text-lg">Defina a Escala e o DNA</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Escolha o tom da sua track (ex.: F Minor), selecione o modo e ajuste densidade e swing para casar direto com o groove da sua bateria.
+                    </p>
+                </div>
+
+                <div class="aura-card rounded-2xl p-6 space-y-3">
+                    <span class="text-xs font-mono font-extrabold text-amber-400">PASSO 02</span>
+                    <h3 class="font-bold text-white text-lg">Gere, Trave e Evolua</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Não gostou da primeira ideia? Um clique em <strong>Evolve</strong> transforma a variação. Curtiu duas notas? Trave com <strong>Stabilize</strong> e rode novas combinações ao redor.
+                    </p>
+                </div>
+
+                <div class="aura-card rounded-2xl p-6 space-y-3">
+                    <span class="text-xs font-mono font-extrabold text-[#00E5FF]">PASSO 03</span>
+                    <h3 class="font-bold text-white text-lg">Arraste e Assine o Som</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Arraste o bloco MIDI direto para o canal do Vital, Serum, Diva ou synth nativo. O MIDI é 100% seu — mova, corte ou duplique oitavas à vontade.
+                    </p>
                 </div>
             </div>
         </section>
@@ -539,27 +473,27 @@
         <!-- RECURSOS & CONTROLES -->
         <section id="controles" class="space-y-8">
             <div class="max-w-2xl space-y-2">
-                <span class="text-xs font-mono text-amber-400 uppercase tracking-widest">02 // Anatomia do Plugin</span>
-                <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">Controles pensados para velocidade real de estúdio</h2>
+                <span class="text-xs font-mono text-[#00E5FF] uppercase tracking-widest">03 // Anatomia do Plugin</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">Feito para velocidade real de estúdio</h2>
                 <p class="text-slate-400 text-sm sm:text-base">
-                    Sem menus escondidos ou curvas complexas — tudo na mesma tela para você gerar, lapidar e arrastar o MIDI sem quebrar o flow criativo.
+                    Zero menus escondidos. Cada controle existe para tirar você do bloqueio e manter o controle criativo 100% nas suas mãos.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 <div class="aura-card rounded-2xl p-5 space-y-2.5">
-                    <span class="text-[11px] font-mono text-[#00E5FF] uppercase">Motor de Geração</span>
-                    <h3 class="font-bold text-white text-base">Random, Evolve & Humanize</h3>
+                    <span class="text-[11px] font-mono text-[#00E5FF] uppercase">Motor Pythagoras</span>
+                    <h3 class="font-bold text-white text-base">Random, Evolve &amp; Humanize</h3>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Crie hooks do zero, evolua uma ideia mantendo a intenção ou aplique micro-variações de velocity e timing para soar orgânico na pista.
+                        Gere ideias inéditas do zero, refine variações sem perder a intenção e aplique micro-dinâmica de velocity e timing para fugir do som robótico.
                     </p>
                 </div>
 
                 <div class="aura-card rounded-2xl p-5 space-y-2.5">
                     <span class="text-[11px] font-mono text-amber-400 uppercase">Precisão Criativa</span>
-                    <h3 class="font-bold text-white text-base">Stabilize & Unlock All</h3>
+                    <h3 class="font-bold text-white text-base">Stabilize &amp; Unlock All</h3>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Gostou de duas notas do gancho? Trave essas notas enquanto o AURA-X recombina o resto da melodia ao redor delas.
+                        Acertou o início do gancho, mas o final não fechou? Trave as notas fortes enquanto o AURA-X recombina só o restante da melodia.
                     </p>
                 </div>
 
@@ -567,129 +501,155 @@
                     <span class="text-[11px] font-mono text-[#00E5FF] uppercase">Memória de Sessão</span>
                     <h3 class="font-bold text-white text-base">Specimen Log (12 Slots)</h3>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Nunca mais perca uma ideia boa por clicar rápido demais: volte para qualquer variação no histórico e favorite suas melhores linhas.
+                        Nunca mais perca aquela ideia absurda porque clicou rápido demais: navegue pelas últimas 12 variações e resgate a melhor na hora.
                     </p>
                 </div>
 
                 <div class="aura-card rounded-2xl p-5 space-y-2.5">
-                    <span class="text-[11px] font-mono text-[#00E5FF] uppercase">Balanço & Espaço</span>
-                    <h3 class="font-bold text-white text-base">Density, Swing & Bars</h3>
+                    <span class="text-[11px] font-mono text-[#00E5FF] uppercase">Balanço de Pista</span>
+                    <h3 class="font-bold text-white text-base">Density, Swing &amp; Bars</h3>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Vá de um stab minimalista e espaçado até um lead hipnótico de Tech House controlando densidade, swing e compasso em tempo real.
+                        Vá de um stab minimalista e espaçado até um hook hipnótico de Tech House moldando densidade, swing e compasso em tempo real.
                     </p>
                 </div>
 
                 <div class="aura-card rounded-2xl p-5 space-y-2.5">
-                    <span class="text-[11px] font-mono text-amber-400 uppercase">Camadas Instantâneas</span>
-                    <h3 class="font-bold text-white text-base">Octave & Drag-and-Drop</h3>
+                    <span class="text-[11px] font-mono text-amber-400 uppercase">Camadas Rápidas</span>
+                    <h3 class="font-bold text-white text-base">Octave &amp; Drag-and-Drop</h3>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Mude a oitava direto no arraste para empilhar leads, plucks e basslines complementares com a mesma identidade harmônica.
+                        Empilhe leads, plucks e linhas complementares na mesma harmonia trocando a oitava e arrastando direto pro Piano Roll.
                     </p>
                 </div>
 
                 <div class="aura-card rounded-2xl p-5 space-y-2.5">
-                    <span class="text-[11px] font-mono text-[#00E5FF] uppercase">Sincronia Total</span>
+                    <span class="text-[11px] font-mono text-[#00E5FF] uppercase">Audição no Contexto</span>
                     <h3 class="font-bold text-white text-base">Preview Sincronizado no BPM</h3>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Ouça o padrão batendo junto com a sua bateria na DAW antes mesmo de exportar o MIDI para o sintetizador principal.
+                        Ouça o hook batendo junto com o kick e o baixo da sua DAW antes mesmo de exportar o MIDI para o sintetizador principal.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- BLOCO DE OFERTA DE NATAL (CONVERSÃO PRINCIPAL) -->
-        <section id="comprar" class="aura-xmas-offer rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
-            <div class="xmas-lights absolute top-0 left-0 right-0 h-3 pointer-events-none"></div>
-
+        <!-- BLOCO DE OFERTA FIXA (CONVERSÃO PRINCIPAL) -->
+        <section id="comprar" class="aura-offer rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
             <div class="max-w-3xl mx-auto text-center space-y-6 relative z-10">
-                <div class="inline-flex flex-wrap items-center justify-center gap-2 text-xs font-mono uppercase tracking-wider px-4 py-1.5 rounded-full bg-[#E11D48]/20 text-amber-300 border border-amber-400/45 font-bold">
-                    <span>🎄 CONDIÇÃO ESPECIAL DE NATAL</span>
-                    <span>•</span>
-                    <span>ENCERRA EM 25/12 ÀS 23H59</span>
-                </div>
+                <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider px-4 py-1.5 rounded-full bg-cyan-500/10 text-[#00E5FF] border border-cyan-400/35 font-bold">
+                    <i class="fa-solid fa-infinity"></i>
+                    <span>LICENÇA COMPLETA • PAGAMENTO ÚNICO</span>
+                </span>
 
                 <h2 class="font-display text-3xl sm:text-5xl font-bold text-white leading-tight">
-                    Vire o ano produzindo no <span class="text-[#00E5FF]">dobro da velocidade</span>
+                    Quanto vale não perder mais nenhuma noite <span class="text-[#00E5FF]">travado na mesma track?</span>
                 </h2>
 
-                <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
-                    Para o Natal, liberei <strong class="text-amber-400">25% de desconto</strong> no AURA-X. Passou a meia-noite do dia 25 de dezembro, o plugin volta automaticamente para o valor normal de R$ 67,00.
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                    Pelo preço de um único pack descartável — e sem nenhuma assinatura mensal — você instala um motor infinito de ideias originais direto dentro da sua DAW.
                 </p>
 
-                <!-- CONTADOR REGRESSIVO -->
-                <div class="inline-flex items-center gap-2.5 bg-black/55 border border-amber-500/40 px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm text-white">
-                    <i class="fa-regular fa-clock text-amber-400 animate-pulse"></i>
-                    <span class="xmas-countdown font-extrabold tracking-wide">Calculando...</span>
-                </div>
-
                 <!-- CAIXA DE PREÇO -->
-                <div class="bg-[#060B15]/95 border border-cyan-500/30 rounded-2xl p-6 sm:p-8 max-w-xl mx-auto space-y-5 shadow-2xl">
+                <div class="bg-[#060B15]/95 border border-cyan-500/35 rounded-2xl p-6 sm:p-8 max-w-xl mx-auto space-y-5 shadow-2xl">
                     <div class="flex items-center justify-between text-xs font-mono border-b border-slate-800 pb-3">
-                        <span class="text-slate-400 uppercase">Plugin VST3 Completo • AURA-X</span>
-                        <span class="bg-[#E11D48] text-white font-extrabold px-2.5 py-0.5 rounded">25% OFF</span>
+                        <span class="text-slate-300 uppercase font-bold">AURA-X • Plugin VST3 Completo</span>
+                        <span class="text-[#00E5FF] bg-cyan-500/10 border border-cyan-400/30 px-2.5 py-0.5 rounded font-bold">ACESSO IMEDIATO</span>
                     </div>
 
-                    <div class="space-y-1">
-                        <div class="text-sm font-mono text-slate-500 line-through">De R$ 67,00</div>
-                        <div class="text-4xl sm:text-5xl font-mono font-black text-amber-400">R$ 49,99</div>
-                        <div class="text-xs font-mono text-[#00E5FF]">ou em até 12x de R$ 5,17 no cartão</div>
+                    <div class="space-y-1 py-1">
+                        <div class="text-xs font-mono text-slate-400 uppercase tracking-wider">Investimento único</div>
+                        <div class="text-4xl sm:text-5xl font-mono font-black text-white">R$ 67,00</div>
+                        <div class="text-xs font-mono text-[#00E5FF]">à vista no Pix ou parcelado no cartão pela Hotmart</div>
                     </div>
 
-                    <ul class="text-left text-xs font-mono text-slate-300 space-y-2 bg-[#0A111D] p-4 rounded-xl border border-slate-800">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#00E5FF]"></i><span>Licença completa do plugin AURA-X (VST3)</span></li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#00E5FF]"></i><span>Gerações e exportações MIDI ilimitadas na DAW</span></li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#00E5FF]"></i><span>Pagamento único — sem mensalidade nem assinatura</span></li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#00E5FF]"></i><span>Acesso imediato + Garantia incondicional de 7 dias</span></li>
+                    <ul class="text-left text-xs font-mono text-slate-300 space-y-2.5 bg-[#0A111D] p-4 rounded-xl border border-slate-800">
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-[#00E5FF] shrink-0"></i><span>Licença completa do plugin <strong>AURA-X (VST3)</strong></span></li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-[#00E5FF] shrink-0"></i><span>Gerações, evoluções e exportações MIDI ilimitadas na DAW</span></li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-[#00E5FF] shrink-0"></i><span>Compatível com FL Studio, Ableton Live e DAWs VST3</span></li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-[#00E5FF] shrink-0"></i><span>100% Royalties Free — lance no Spotify, Beatport e gravadoras</span></li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-[#00E5FF] shrink-0"></i><span>Pagamento único — sem mensalidade nem taxa oculta</span></li>
                     </ul>
 
-                    <!-- IMPORTANTE: TROQUE O HREF ABAIXO PELO LINK DO NOVO PREÇO DE R$ 49,99 DA HOTMART -->
-                    <a id="checkout-cta" href="https://pay.hotmart.com/U108580832G" target="_blank" rel="noopener noreferrer" class="btn-xmas-gold w-full py-4 px-6 rounded-xl font-mono text-sm sm:text-base inline-flex items-center justify-center gap-2.5">
+                    <a id="checkout-cta" href="https://pay.hotmart.com/U108580832G" target="_blank" rel="noopener noreferrer" class="btn-cyan w-full py-4 px-6 rounded-xl font-mono text-sm sm:text-base inline-flex items-center justify-center gap-2.5">
                         <i class="fa-solid fa-lock"></i>
-                        <span>GARANTIR AURA-X POR R$ 49,99 AGORA</span>
+                        <span>GARANTIR MEU AURA-X POR R$ 67,00</span>
                     </a>
 
-                    <p class="text-[11px] font-mono text-slate-400">
-                        Checkout 100% seguro pela Hotmart • Liberação imediata no e-mail
-                    </p>
+                    <div class="bg-[#08131E] border border-cyan-500/20 rounded-xl p-3.5 text-left flex items-start gap-3">
+                        <i class="fa-solid fa-shield-halved text-[#00E5FF] text-lg mt-0.5 shrink-0"></i>
+                        <p class="text-[11px] font-mono text-slate-300 leading-relaxed">
+                            <strong class="text-white">Garantia Incondicional de 7 Dias:</strong> instale, teste nos seus projetos e arraste seus MIDIs. Se o AURA-X não destravar o seu fluxo na DAW, peça reembolso integral direto pela Hotmart sem burocracia.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- FAQ -->
+        <!-- FAQ QUEBRA-OBJEÇÕES -->
         <section id="faq" class="space-y-6">
             <div class="space-y-1.5">
-                <span class="text-xs font-mono text-[#00E5FF] uppercase tracking-widest">03 // Perguntas Frequentes</span>
-                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Dúvidas rápidas antes de garantir</h2>
+                <span class="text-xs font-mono text-[#00E5FF] uppercase tracking-widest">04 // Dúvidas Frequentes</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Antes de garantir, confira os detalhes</h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="aura-card rounded-2xl p-5 space-y-2">
-                    <h3 class="font-bold text-white text-sm sm:text-base">O AURA-X tem som próprio ou eu uso meus sintetizadores?</h3>
-                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Ele possui preview interno para você testar a ideia na hora, mas o grande poder é arrastar o <strong class="text-slate-200">MIDI limpo</strong> direto pro Vital, Serum, Diva ou qualquer synth nativo da sua DAW.
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <details class="aura-card rounded-2xl p-5 cursor-pointer" open>
+                    <summary class="flex items-center justify-between gap-3 font-bold text-white text-sm sm:text-base list-none">
+                        <span>O AURA-X tem som próprio ou eu uso meus sintetizadores?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-[#00E5FF] faq-arrow transition-transform shrink-0"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-800/80">
+                        Ele traz preview interno para você ouvir a ideia na hora sincronizada com o BPM, mas o ponto forte é arrastar o <strong class="text-slate-200">MIDI limpo</strong> direto pro Vital, Serum, Diva ou qualquer synth nativo da sua DAW.
                     </p>
-                </div>
+                </details>
 
-                <div class="aura-card rounded-2xl p-5 space-y-2">
-                    <h3 class="font-bold text-white text-sm sm:text-base">Funciona no FL Studio e Ableton Live?</h3>
-                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Sim. Funciona em qualquer DAW compatível com plugins <strong class="text-slate-200">VST3</strong> (FL Studio, Ableton Live, Reaper, Cubase, etc.).
+                <details class="aura-card rounded-2xl p-5 cursor-pointer" open>
+                    <summary class="flex items-center justify-between gap-3 font-bold text-white text-sm sm:text-base list-none">
+                        <span>Vai deixar meu som genérico ou igual ao de outros produtores?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-[#00E5FF] faq-arrow transition-transform shrink-0"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-800/80">
+                        Não. Diferente de packs de MIDI prontos que centenas de pessoas baixam iguais, o AURA-X gera combinações novas em tempo real. Você escolhe a escala, trava notas específicas, evolui o padrão e depois edita o MIDI e o timbre do seu jeito.
                     </p>
-                </div>
+                </details>
 
-                <div class="aura-card rounded-2xl p-5 space-y-2">
-                    <h3 class="font-bold text-white text-sm sm:text-base">O pagamento de R$ 49,99 é único ou mensal?</h3>
-                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        <strong class="text-amber-400">Pagamento único.</strong> Você aproveita os 25% OFF de Natal até 25/12 às 23h59 e o plugin é seu sem nenhuma mensalidade.
+                <details class="aura-card rounded-2xl p-5 cursor-pointer">
+                    <summary class="flex items-center justify-between gap-3 font-bold text-white text-sm sm:text-base list-none">
+                        <span>Preciso saber teoria musical avançada para usar?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-[#00E5FF] faq-arrow transition-transform shrink-0"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-800/80">
+                        Não precisa. Basta selecionar o tom e a escala da sua música que o motor do AURA-X mantém todas as notas harmonicamente travadas no tom certo.
                     </p>
-                </div>
+                </details>
 
-                <div class="aura-card rounded-2xl p-5 space-y-2">
-                    <h3 class="font-bold text-white text-sm sm:text-base">E se eu testar e achar que não é pra mim?</h3>
-                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Você tem <strong class="text-slate-200">7 dias de garantia incondicional</strong> direto pela Hotmart. Se não acelerar suas produções, basta solicitar o reembolso integral.
+                <details class="aura-card rounded-2xl p-5 cursor-pointer">
+                    <summary class="flex items-center justify-between gap-3 font-bold text-white text-sm sm:text-base list-none">
+                        <span>Funciona no FL Studio e no Ableton Live?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-[#00E5FF] faq-arrow transition-transform shrink-0"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-800/80">
+                        Sim. Funciona em qualquer DAW compatível com plugins <strong class="text-slate-200">VST3</strong> — incluindo FL Studio, Ableton Live, Reaper, Cubase e Studio One.
                     </p>
-                </div>
+                </details>
+
+                <details class="aura-card rounded-2xl p-5 cursor-pointer">
+                    <summary class="flex items-center justify-between gap-3 font-bold text-white text-sm sm:text-base list-none">
+                        <span>O valor de R$ 67,00 é pagamento único ou mensal?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-[#00E5FF] faq-arrow transition-transform shrink-0"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-800/80">
+                        <strong class="text-white">Pagamento único.</strong> Você paga uma vez pela Hotmart (Pix ou cartão) e usa o plugin sem nenhuma mensalidade.
+                    </p>
+                </details>
+
+                <details class="aura-card rounded-2xl p-5 cursor-pointer">
+                    <summary class="flex items-center justify-between gap-3 font-bold text-white text-sm sm:text-base list-none">
+                        <span>As melodias geradas são livres de royalties?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-[#00E5FF] faq-arrow transition-transform shrink-0"></i>
+                    </summary>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-800/80">
+                        Sim, 100% Royalties Free. Tudo o que você criar com o AURA-X é inteiramente seu para lançar em gravadoras, Spotify, Beatport ou sets.
+                    </p>
+                </details>
             </div>
         </section>
 
@@ -701,26 +661,8 @@
     </footer>
 
     <script>
-        // ===== CONFIGURAÇÃO DA CAMPANHA DE NATAL =====
-        // Cole aqui o link exato da sua nova oferta de R$ 49,99 na Hotmart:
+        // ===== LINK DE CHECKOUT OFICIAL HOTMART (R$ 67,00) =====
         const HOTMART_CHECKOUT_URL = "https://pay.hotmart.com/U108580832G";
-        const XMAS_DEADLINE = new Date("2026-12-25T23:59:59-03:00").getTime();
-
-        function updateCountdowns() {
-            const diff = XMAS_DEADLINE - Date.now();
-            let text = "OFERTA ENCERRADA";
-            if (diff > 0) {
-                const d = Math.floor(diff / 86400000);
-                const h = Math.floor((diff / 3600000) % 24);
-                const m = Math.floor((diff / 60000) % 60);
-                const s = Math.floor((diff / 1000) % 60);
-                const pad = n => String(n).padStart(2, '0');
-                text = `ENCERRA EM ${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
-            }
-            document.querySelectorAll('.xmas-countdown').forEach(el => {
-                el.textContent = text;
-            });
-        }
 
         // ===== MINI PLUGIN DE TESTES AURA-X =====
         const MAX_GENERATIONS = 20;
@@ -807,7 +749,7 @@
             if (generationsUsed >= MAX_GENERATIONS) {
                 genBtn.disabled = true;
                 document.getElementById('miniStatusMessage').innerHTML =
-                    `Limite de <strong class="text-amber-400">20 gerações</strong> atingido. Aproveite os <strong class="text-[#00E5FF]">25% OFF de Natal (R$ 49,99)</strong> para liberar o AURA-X sem limites.`;
+                    `Limite de <strong class="text-amber-400">20 gerações</strong> do teste atingido. Garanta a <strong class="text-[#00E5FF]">versão VST3 completa por R$ 67,00</strong> para criar sem limites dentro da sua DAW.`;
             }
 
             const dlBtn = document.getElementById('btnDownloadMidi');
@@ -1010,15 +952,13 @@
             const restantes = MAX_DOWNLOADS - downloadsUsed;
             document.getElementById('miniStatusMessage').innerHTML = restantes > 0
                 ? `MIDI baixado! Você ainda pode baixar <strong class="text-amber-400">${restantes}</strong> arquivo(s) MIDI neste teste.`
-                : `Limite de <strong class="text-amber-400">3 downloads MIDI</strong> atingido. Aproveite os <strong class="text-[#00E5FF]">25% OFF de Natal (R$ 49,99)</strong> para exportar sem limites.`;
+                : `Limite de <strong class="text-amber-400">3 downloads MIDI</strong> atingido. Garanta a <strong class="text-[#00E5FF]">versão VST3 completa por R$ 67,00</strong> para exportar sem limites.`;
         }
 
         window.addEventListener('DOMContentLoaded', () => {
             const cta = document.getElementById('checkout-cta');
             if (cta) cta.href = HOTMART_CHECKOUT_URL;
 
-            updateCountdowns();
-            setInterval(updateCountdowns, 1000);
             generateTestMelody();
         });
     </script>
